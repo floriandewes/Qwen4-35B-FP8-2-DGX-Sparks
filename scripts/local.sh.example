@@ -1,0 +1,16 @@
+# Copy to scripts/local.sh. The environment wins over this file.
+# Rank 0 is this machine. Rank 1 is WORKER. Fill in the worker, master address, and NCCL HCA.
+WORKER=
+MASTER_ADDR=
+MASTER_PORT=29640
+NCCL_IB_HCA=
+NCCL_SOCKET_IFNAME=
+NCCL_CHANNELS=4
+TP=2
+PP=1
+# TF_PARK_TOKEN=<the token the other recipes share>
+TF_PARK_HOLDER=qwen
+TF_PARK_RANK_NODES=0=rank0,1=rank1
+TF_PARK_NODES=rank0,rank1
+TF_PARK_PEERS=
+TF_PARK_AUTO=1
