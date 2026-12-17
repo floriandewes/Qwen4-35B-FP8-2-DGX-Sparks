@@ -120,9 +120,9 @@ log()  { printf '[%s] %s\n' "$(date +%H:%M:%S)" "$*"; }
 warn() { printf '[%s] WARN: %s\n' "$(date +%H:%M:%S)" "$*" >&2; }
 die()  { printf '[%s] ERROR: %s\n' "$(date +%H:%M:%S)" "$*" >&2; exit 1; }
 
-# Load at startup. Parked boot only loads rank 0 on the first completion; rank 1
-# has no load command and would run the forward on empty weights (CUDA illegal address).
-# MEMORY_RESERVE_GIB stays at its default. Both ranks park together after the load.
+# Boot loads weights on both ranks. POST /admin/park sheds them together.
+# A parked boot that loaded only rank 0 left rank 1 on empty weights.
+# MEMORY_RESERVE_GIB stays at its default.
 export TF_PARK_BOOT="${TF_PARK_BOOT:-0}"
 export TF_PARK_TOKEN="${TF_PARK_TOKEN:-}"
 # An explicit token (the environment, local.sh, or .env) is kept. A start with none mints one.
